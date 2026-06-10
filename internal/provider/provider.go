@@ -127,6 +127,7 @@ func (p *DokployProvider) DataSources(_ context.Context) []func() datasource.Dat
 		NewAIsDataSource,
 		NewAIModelsDataSource,
 		NewApplicationDataSource,
+		NewEnvironmentDataSource,
 		NewApplicationsDataSource,
 		NewCertificateDataSource,
 		NewCertificatesDataSource,
