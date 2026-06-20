@@ -1214,6 +1214,10 @@ func (r *ApplicationResource) saveSourceProvider(appID string, plan *Application
 		return r.client.SaveGiteaProvider(input)
 
 	case "git":
+		var watchPaths []string
+		if !plan.WatchPaths.IsNull() && !plan.WatchPaths.IsUnknown() {
+			plan.WatchPaths.ElementsAs(context.Background(), &watchPaths, false)
+		}
 		input := client.SaveGitProviderInput{
 			ApplicationID:      appID,
 			CustomGitUrl:       plan.CustomGitUrl.ValueString(),
@@ -1221,6 +1225,7 @@ func (r *ApplicationResource) saveSourceProvider(appID string, plan *Application
 			CustomGitBuildPath: plan.CustomGitBuildPath.ValueString(),
 			CustomGitSSHKeyId:  plan.CustomGitSSHKeyID.ValueString(),
 			EnableSubmodules:   plan.EnableSubmodules.ValueBool(),
+			WatchPaths:         watchPaths,
 		}
 		return r.client.SaveGitProvider(input)
 

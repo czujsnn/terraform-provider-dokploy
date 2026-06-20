@@ -1211,8 +1211,12 @@ func (c *DokployClient) SaveGitProvider(input SaveGitProviderInput) error {
 	if input.EnableSubmodules {
 		payload["enableSubmodules"] = input.EnableSubmodules
 	}
-	if len(input.WatchPaths) > 0 {
+	// Dokploy's saveGitProvider validates watchPaths as non-optional, so always
+	// send it — defaulting to an empty array when the user configured none.
+	if input.WatchPaths != nil {
 		payload["watchPaths"] = input.WatchPaths
+	} else {
+		payload["watchPaths"] = []string{}
 	}
 
 	_, err := c.doRequest("POST", "application.saveGitProvider", payload)
